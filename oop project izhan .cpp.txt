@@ -1,0 +1,115 @@
+#include <iostream>
+using namespace std;
+
+const int MAX_STUDENTS = 100;
+
+struct Student {
+    int id;
+    char name[50];
+    int age;
+    char grade[10];
+};
+
+Student students[MAX_STUDENTS];
+int studentCount = 0;
+
+
+void addStudent() {
+    if (studentCount >= MAX_STUDENTS) {
+        cout << "Cannot add more students.\n";
+        return;
+    }
+
+    cout << "\nEnter Student ID: ";
+    cin >> students[studentCount].id;
+
+    cout << "Enter Student Name: ";
+    cin.ignore(); 
+    cin.getline(students[studentCount].name, 50);
+
+    cout << "Enter Student Age: ";
+    cin >> students[studentCount].age;
+
+    cout << "Enter Student Grade: ";
+    cin.ignore();
+    cin.getline(students[studentCount].grade, 10);
+
+    studentCount++;
+    cout << "Student added successfully.\n";
+}
+
+
+void displayStudents() {
+    if (studentCount == 0) {
+        cout << "No students found.\n";
+        return;
+    }
+
+    cout << "\n---- Student List ----\n";
+    for (int i = 0; i < studentCount; i++) {
+        cout << "ID: " << students[i].id << "\n";
+        cout << "Name: " << students[i].name << "\n";
+        cout << "Age: " << students[i].age << "\n";
+        cout << "Grade: " << students[i].grade << "\n";
+        cout << "----------------------\n";
+    }
+}
+
+
+void searchStudentByID() {
+    int id;
+    int found = 0;
+
+    cout << "\nEnter ID to search: ";
+    cin >> id;
+
+    for (int i = 0; i < studentCount; i++) {
+        if (students[i].id == id) {
+            cout << "Student Found:\n";
+            cout << "ID: " << students[i].id << "\n";
+            cout << "Name: " << students[i].name << "\n";
+            cout << "Age: " << students[i].age << "\n";
+            cout << "Grade: " << students[i].grade << "\n";
+            found = 1;
+            break;
+        }
+    }
+
+    if (found == 0) {
+        cout << "Student not found.\n";
+    }
+}
+
+
+void menu() {
+    int choice;
+
+    do {
+        cout << "\n==== School Management System ====\n";
+        cout << "1. Add Student\n";
+        cout << "2. Display All Students\n";
+        cout << "3. Search Student by ID\n";
+        cout << "4. Exit\n";
+        cout << "Enter your choice (1-4): ";
+        cin >> choice;
+
+        if (choice == 1) {
+            addStudent();
+        } else if (choice == 2) {
+            displayStudents();
+        } else if (choice == 3) {
+            searchStudentByID();
+        } else if (choice == 4) {
+            cout << "Exiting program.\n";
+        } else {
+            cout << "Invalid choice. Try again.\n";
+        }
+
+    } while (choice != 4);
+}
+
+
+int main() {
+    menu();
+    return 0;
+}
